@@ -1,0 +1,8 @@
+src/**
+test/**
+examples/**
+node_modules/**
+tsconfig.json
+.gitignore
+DEV_NOTES.md
+package-lock.json

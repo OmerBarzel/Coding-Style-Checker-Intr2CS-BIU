@@ -1,0 +1,75 @@
+{
+  "name": "biu-c-style-checker",
+  "displayName": "C Style Checker (Intro to CS)",
+  "description": "Real-time coding style checker for the intro to CS course (C). Underlines style violations and explains them on hover.",
+  "version": "1.0.0",
+  "publisher": "local",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Linters"
+  ],
+  "keywords": [
+    "c",
+    "style",
+    "linter",
+    "education"
+  ],
+  "activationEvents": [
+    "onLanguage:c"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "C Style Checker",
+      "properties": {
+        "cStyle.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable the checker."
+        },
+        "cStyle.checkOnType": {
+          "type": "boolean",
+          "default": true,
+          "description": "Re-check while typing (otherwise only on open/save)."
+        },
+        "cStyle.maxLineLength": {
+          "type": "number",
+          "default": 120,
+          "description": "Maximum line length (rule 6.0.3)."
+        },
+        "cStyle.maxNesting": {
+          "type": "number",
+          "default": 3,
+          "description": "Maximum nesting depth of if/for/while/switch blocks (rule 4.0.1)."
+        },
+        "cStyle.disabledRules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Rule codes to turn off, e.g. [\"3.0.1\", \"5.0.3\"]."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "test": "npm run compile && node test/run.js",
+    "package": "npm run compile && vsce package --no-dependencies --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "1.80.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.4.0"
+  },
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#1e3a5f",
+    "theme": "dark"
+  }
+}
