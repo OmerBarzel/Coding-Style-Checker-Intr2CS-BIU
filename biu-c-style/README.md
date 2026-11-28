@@ -8,14 +8,14 @@ It follows the coding style document of the **intro to CS course (C)**. It is no
 
 ## Installation
 
-You only need VS Code. No compiler, Python or extra setup is required, and it works the same on Windows, macOS and Linux.
+You only need VS Code. No compiler or extra setup is required, and it works the same on Windows, macOS and Linux.
 
-1. Download the latest `.vsix` file from the **Releases** page of this GitHub repository.
+1. Download the latest `.vsix` file from this GitHub repository.
 2. In VS Code, open the Extensions view (`Ctrl+Shift+X`, or `Cmd+Shift+X` on a Mac).
 3. Click the `...` menu at the top of the Extensions panel and choose **Install from VSIX...**
 4. Select the file you downloaded and reload VS Code if it asks.
 
-If you prefer the terminal: `code --install-extension biu-c-style-checker-1.0.0.vsix`
+If you prefer the terminal: `code --install-extension biu-c-style-checker-1.0.1.vsix`
 
 ## How to use it
 
@@ -33,7 +33,7 @@ Before you submit, aim for no red underlines, and make sure you can explain ever
 
 ### Code that was given to you
 
-If a file contains code provided by the course staff that breaks the style (for example a global variable that the exercise gives you), add `// NOLINT` to that line and the checker will skip it:
+If a file contains any exception such as code provided by the course staff that breaks the style (for example a global variable that the exercise gives you), add `// NOLINT` to that line and the checker will skip it:
 
 ```c
 int givenGlobal = 0; // NOLINT
@@ -44,6 +44,13 @@ int anotherGivenGlobal = 5;
 
 To skip several lines, put `// NOLINTBEGIN` before them and `// NOLINTEND` after them.
 
+```c
+// NOLINTBEGIN
+int givenGlobal = 0;
+int anotherGivenGlobal = 5;
+// NOLINTEND
+```
+
 ## What it checks
 
 | Section | Rule | How well it is covered |
@@ -52,7 +59,7 @@ To skip several lines, put `// NOLINTBEGIN` before them and `// NOLINTEND` after
 | 2.0.1 | No Hebrew words written in English letters | Partial: a list of common words |
 | 2.0.2 | Variables in `camelCase`; one-letter names only for short loops | Full (short names are a suggestion) |
 | 2.0.3 | Functions in `camelCase` | Full |
-| 2.0.4 | Boolean variables and functions start with `is`, `has`, `can`, `should`... | Partial: `bool` types only |
+| 2.0.4 | Boolean variables and functions start with `is`, `has`, `can`, `should`... | Partial: works on `bool` types, and also guesses for `int` variables that are only ever set to 0 or 1 and `int` functions that only return 0, 1 or a comparison. A function that returns a status code may be flagged by mistake |
 | 2.0.5 | `#define` constants in `UPPER_CASE` | Full (constants, not macros with parameters) |
 | 2.0.6, 2.0.7 | Naming of `enum` and `struct` types, values and members | Full |
 | 3.0.1 | No global or static variables | Full |
@@ -92,7 +99,7 @@ Open Settings and search for `cStyle`.
 ## Troubleshooting
 
 - **I do not see any underlines.** Make sure the file ends with `.c` and that the language shown in the bottom right corner of VS Code is **C**, not C++.
-- **Something is flagged but I think it is fine.** This can happen with yellow underlines. Check the coding style document, and if you are sure, silence the line with `// NOLINT`. If you think it is a bug, please open an issue with the code attached.
+- **Something is flagged but I think it is fine.** This can happen with yellow underlines. Check the coding style document, and if you are sure, silence the line with `// NOLINT`. If you think it is a bug, please open an issue with the code attached or just simply let me know.
 - **The underlines are not updating.** Press `Ctrl+Shift+P`, then run **Developer: Reload Window**.
 
 ## Disclaimer
